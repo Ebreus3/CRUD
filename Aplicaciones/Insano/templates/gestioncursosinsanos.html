@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Gestión de cursos insanos{% endblock %}
+{% block body %}
+    <div class="row">
+        <div class="col-sm-12 col-md-6 col-lg-4 col-xl-4">
+            {% if messages %}
+                {%for message in messages%}
+                    <div class="alert alert-dismissible alert-success">
+                        <button type="button" class="btn-close" data-bs-dismiss="alert">&times;</button>
+                        <strong class="text-dark">{{ message }}</strong>
+                    </div>
+                {%endfor%}
+            {% endif %}
+            <h2>Gestión de cursos insanos</h2>
+            <div class="card">
+                <div class="card-body">
+                    <form action="/registrar_curso_insano/" method="POST">{% csrf_token %}
+                        <div class="class form-group">
+                            <input type="text" name="txtCodigo" id="txtCodigo" class="form-control" placeholder="Código del curso insano" minlength="6" maxlength="6" required>
+                        </div>
+                        <div class="class form-group">
+                            <input type="text" name="txtNombre" id="txtNombre" class="form-control" placeholder="Nombre del curso insano" maxlength="50" required>
+                        </div>
+                        <div class="class form-group">
+                            <input type="text" name="numCreditos" id="txtCreditos" class="form-control" placeholder="Créditos del curso insano" min="1" max="10" value="1" required>
+                        </div>
+                        <div class="class form-group d-grid gap-2">
+                            <button type="submit" class="btn btn-success text-white">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-6 col-lg-4 col-xl-8">
+            <h2 class="text-center">Listado de cursos insanos</h2>
+            <div class="table-responsive py-2">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                        <th>#</th>
+                            <th>Código</th>
+                            <th>Nombre del curso Insano</th>
+                            <th>Créditos</th>
+                            <th colspan="2">Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for curso in cursos %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{curso.codigo}}</td>
+                            <td>{{curso.nombre}}</td>
+                            <td>{{curso.creditos}}</td>
+                            <td><a href="edicionCurso/{{curso.codigo}}" class="btn btn-info">Editar</a></td>
+                            <td><a href="eliminarCurso/{{curso.codigo}}" class="btn btn-danger btnEliminar">Eliminar</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+{% endblock %}
